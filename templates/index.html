@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federated Trash Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-recycle"></i> Federated Trash Classification</h1>
+            <p class="subtitle">Smart bins using Flower for federated learning</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="status-card">
+                <h3><i class="fas fa-satellite-dish"></i> System Status</h3>
+                <div class="status-info">
+                    <p>Master: <span id="master-status" class="status-offline">Offline</span></p>
+                    <p>Training Round: <span id="training-round">0</span></p>
+                    <p>Global Accuracy: <span id="global-accuracy">N/A</span>%</p>
+                    <p>Last Update: <span id="last-update">N/A</span></p>
+                    <p>Agent 1: <span id="agent1-status" class="status-offline">Offline</span></p>
+                    <p>Agent 1 Loss: <span id="agent1-loss">N/A</span></p>
+                    <p>Agent 2: <span id="agent2-status" class="status-offline">Offline</span></p>
+                    <p>Agent 2 Loss: <span id="agent2-loss">N/A</span></p>
+                </div>
+            </div>
+
+            <div class="bins-container">
+                <div class="bin" id="recyclable-bin">
+                    <div class="bin-header recyclable">
+                        <i class="fas fa-recycle"></i>
+                        <h2>Recyclable Bin</h2>
+                    </div>
+                    <div class="bin-body">
+                        <div class="bin-light" id="recyclable-light">
+                            <div class="light-off"></div>
+                        </div>
+                        <div class="bin-opening">
+                            <div class="lid"></div>
+                        </div>
+                        <div class="upload-area" data-bin="recyclable">
+                            <i class="fas fa-upload"></i>
+                            <p>Drag & drop trash image here</p>
+                            <p>or click to upload</p>
+                            <input type="file" id="recyclable-upload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="bin-footer" id="recyclable-result">
+                        Waiting for classification...
+                    </div>
+                </div>
+
+                <div class="bin" id="non-recyclable-bin">
+                    <div class="bin-header non-recyclable">
+                        <i class="fas fa-trash"></i>
+                        <h2>Non-Recyclable Bin</h2>
+                    </div>
+                    <div class="bin-body">
+                        <div class="bin-light" id="non-recyclable-light">
+                            <div class="light-off"></div>
+                        </div>
+                        <div class="bin-opening">
+                            <div class="lid"></div>
+                        </div>
+                        <div class="upload-area" data-bin="non-recyclable">
+                            <i class="fas fa-upload"></i>
+                            <p>Drag & drop trash image here</p>
+                            <p>or click to upload</p>
+                            <input type="file" id="non-recyclable-upload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="bin-footer" id="non-recyclable-result">
+                        Waiting for classification...
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <h3><i class="fas fa-chart-line"></i> Classification Results</h3>
+                <div id="result-container">
+                    <div class="no-result">
+                        <i class="fas fa-image"></i>
+                        <p>Upload an image to see classification results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> How Federated Learning Works</h4>
+                <ol>
+                    <li>Two agents train locally on their private trash images</li>
+                    <li>Only model updates (not data) are sent to the master</li>
+                    <li>Master aggregates updates to improve global model</li>
+                    <li>Updated model helps bins make better decisions</li>
+                </ol>
+            </div>
+            <p class="footer-text">Flower Federated Learning - Created by MSY</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
