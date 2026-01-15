@@ -50,7 +50,7 @@ data/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/federated-trash-classification.git
+git clone https://github.com/MsY2K4/federated_trash_classification.git
 cd federated-trash-classification
 ```
 
